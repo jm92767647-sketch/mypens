@@ -33,7 +33,8 @@
   'By Style':{art:artOf(14),ko:'스타일별',note:()=>`${two(fountainStyles.length)} STYLES`}
  };
  const STAGE={types:['Elect','pens.'],fountain:['Fountain','pens.']};
- let heroIndex=null;
+ let heroIndex=null,heroRequest=0;
+ const heroArtLoads=new Map();
  function decorate(){
   if(!entry)return;
   const stage=entry.dataset.menu||'types';
@@ -87,7 +88,23 @@
   },3300);
  }
  addEventListener('resize',autoplay);
- function setHero(i,instant){
+ function heroArtReady(src){
+  if(!src)return Promise.resolve(false);
+  if(!heroArtLoads.has(src)){
+   const ready=new Promise(resolve=>{
+    const image=new Image();
+    image.onload=()=>resolve(true);
+    image.onerror=()=>resolve(false);
+    image.src=src;
+   }).then(loaded=>{
+    if(!loaded)heroArtLoads.delete(src);
+    return loaded;
+   });
+   heroArtLoads.set(src,ready);
+  }
+  return heroArtLoads.get(src);
+ }
+ async function setHero(i,instant){
   const hero=entry&&entry.querySelector('.entry-hero');
   if(!hero)return;
   const buttons=[...entry.querySelectorAll('.collection-choice')];
@@ -95,17 +112,26 @@
   if(!button||!button.dataset.heroName)return;
   if(heroIndex===i&&!instant)return;
   heroIndex=i;
+  const request=++heroRequest;
+  const current=()=>request===heroRequest&&hero.isConnected&&entry.querySelector('.entry-hero')===hero;
   buttons.forEach((b,n)=>b.classList.toggle('on',n===i));
-  const paint=()=>{
-   hero.querySelector('.hero-eyebrow').textContent=`${button.dataset.heroNo} — ${button.dataset.heroName.toUpperCase()}`;
-   hero.querySelector('.hero-sub').textContent=`${button.dataset.heroKo} · ${button.dataset.heroNote}`;
-   const img=hero.querySelector('.hero-pen');
-   if(img.getAttribute('src')!==button.dataset.heroArt)img.src=button.dataset.heroArt;
-   hero.classList.remove('swap');
-  };
-  if(instant){paint();return;}
   hero.classList.add('swap');
-  setTimeout(paint,560);
+  const [loaded]=await Promise.all([
+   heroArtReady(button.dataset.heroArt),
+   instant?Promise.resolve():new Promise(resolve=>setTimeout(resolve,560))
+  ]);
+  if(!current())return;
+  hero.querySelector('.hero-eyebrow').textContent=`${button.dataset.heroNo} — ${button.dataset.heroName.toUpperCase()}`;
+  hero.querySelector('.hero-sub').textContent=`${button.dataset.heroKo} · ${button.dataset.heroNote}`;
+  const img=hero.querySelector('.hero-pen');
+  if(loaded){
+   if(img.getAttribute('src')!==button.dataset.heroArt)img.src=button.dataset.heroArt;
+   try{await img.decode();}
+   catch{if(current())img.removeAttribute('src');}
+  }else{
+   img.removeAttribute('src');
+  }
+  if(current())hero.classList.remove('swap');
  }
  if(entry){decorate();new MutationObserver(decorate).observe(entry,{childList:true});}
 
