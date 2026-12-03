@@ -221,3 +221,10 @@ body[data-entry-home=true] #collection-entry .collection-choice.on .collection-c
  #catalog-back{left:auto!important;right:0!important;justify-content:flex-end!important}
  #collection-entry-back{left:auto!important;right:10px!important;top:6px!important;justify-content:flex-end!important}
 }
+
+/* Mobile dialog focus must not paint a ring around the close control. */
+@media(max-width:760px){#index-dialog .ix-close:focus{outline:none;box-shadow:none;-webkit-tap-highlight-color:transparent}}
+
+/* Wrap the added pen type counts without crowding the dialog header. */
+#index-dialog .ix-stats{flex-wrap:wrap;gap:14px 20px}
+@media(max-width:760px){#index-dialog .ix-stats>div{flex:0 0 calc((100% - 40px)/3);min-width:0}#index-dialog .ix-stats span{letter-spacing:.12em}}

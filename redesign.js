@@ -196,6 +196,9 @@
     <div><div class="ix-eyebrow">PEN COLLECTION × NUMBERS</div><h2 id="index-title">Index <em>&amp; Numbers</em></h2></div>
     <div class="ix-stats">
      <div><b>${pens.length}</b><span>PENS</span></div>
+     <div><b>${daily('Ballpoint Pen').length}</b><span>BALLPOINT</span></div>
+     <div><b>${daily('Multi Pen').length}</b><span>MULTI</span></div>
+     <div><b>${daily('Mechanical Pencil').length}</b><span>MECHANIC PENCIL</span></div>
      <div><b>${fountain.length}</b><span>FOUNTAIN</span></div>
      <div><b>${fountainBrands.length}</b><span>BRANDS</span></div>
      <div><b>${String(fountainStyles.length).padStart(2,'0')}</b><span>STYLES</span></div>
