@@ -226,10 +226,10 @@ body[data-entry-home=true] #collection-entry .collection-choice.on .collection-c
 @media(max-width:760px){#index-dialog .ix-close:focus{outline:none;box-shadow:none;-webkit-tap-highlight-color:transparent}}
 
 /* Compact totals with aligned type and fountain-detail rows. */
-#index-dialog .ix-head{flex-wrap:wrap;align-items:center}
+#index-dialog .ix-head{flex-wrap:wrap;flex-direction:column;align-items:flex-start;gap:18px}
 #index-dialog .ix-stats{
  --stat-gap:18px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
- flex:0 1 404px;width:100%;max-width:404px;gap:14px var(--stat-gap);
+ flex:none;width:100%;max-width:404px;gap:14px var(--stat-gap);
 }
 #index-dialog .ix-stats>div{position:relative;min-width:0;text-align:center}
 #index-dialog .ix-stats>div:nth-child(6){grid-area:2/3}
@@ -241,8 +241,11 @@ body[data-entry-home=true] #collection-entry .collection-choice.on .collection-c
  transform:translateX(-50%);font-size:20px;line-height:1;color:var(--ink);
 }
 @media(max-width:760px){
- #index-dialog .ix-head{align-items:flex-start}
- #index-dialog .ix-stats{--stat-gap:8px;flex:none;gap:12px var(--stat-gap)}
+ #index-dialog .ix-head{align-items:flex-start;gap:14px}
+ #index-dialog .ix-stats{--stat-gap:6px;max-width:292px;flex:none;gap:12px var(--stat-gap)}
+ #index-dialog .ix-stats>div:nth-child(6){grid-area:2/1}
+ #index-dialog .ix-stats>div:nth-child(7){grid-area:2/2}
+ #index-dialog .ix-stats>div:nth-child(8){grid-area:2/3}
  #index-dialog .ix-stats span{font-size:9px;letter-spacing:.04em}
  #index-dialog .ix-stat-divider::after{top:2px;font-size:14px}
 }

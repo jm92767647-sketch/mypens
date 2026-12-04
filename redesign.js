@@ -25,10 +25,10 @@
  const fountainStyles=[...new Set(fountain.map(p=>p.style))].filter(Boolean);
  const two=n=>String(n).padStart(2,'0');
  const CARDS_META={
-  'Ballpoint Pen':{art:artOf(64),ko:'볼펜',note:()=>`${two(daily('Ballpoint Pen').length)} PENS`},
+  'Ballpoint Pen':{art:artOf(55),ko:'볼펜',note:()=>`${two(daily('Ballpoint Pen').length)} PENS`},
   'Multi Pen':{art:artOf(47),ko:'멀티펜',note:()=>`${two(daily('Multi Pen').length)} PENS`},
-  'Mechanical Pencil':{art:artOf(61),ko:'샤프펜슬',note:()=>`${two(daily('Mechanical Pencil').length)} PENS`},
-  'Fountain Pen':{art:artOf(11),ko:'만년필',note:()=>`${two(fountain.length)} PENS`},
+  'Mechanical Pencil':{art:artOf(65),ko:'샤프펜슬',note:()=>`${two(daily('Mechanical Pencil').length)} PENS`},
+  'Fountain Pen':{art:artOf(12),ko:'만년필',note:()=>`${two(fountain.length)} PENS`},
   'By Brand':{art:artOf(35),ko:'브랜드별',note:()=>`${two(fountainBrands.length)} MAKERS`},
   'By Style':{art:artOf(14),ko:'스타일별',note:()=>`${two(fountainStyles.length)} STYLES`}
  };
