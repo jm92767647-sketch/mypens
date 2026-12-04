@@ -248,3 +248,6 @@ body[data-entry-home=true] #collection-entry .collection-choice.on .collection-c
 
 /* Keep desktop index statistics right-aligned below the heading. */
 @media(min-width:761px){#index-dialog .ix-stats{align-self:flex-end}}
+
+/* Mobile-only horizontal spacing; keep the bar and control heights. */
+@media(max-width:760px){body[data-entry-site=pens][data-menu-open] #collection-header h1{margin-left:0}}
