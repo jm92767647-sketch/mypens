@@ -169,7 +169,7 @@ body[data-entry-home=true] #collection-entry .collection-choice.on .collection-c
 #index-dialog .ix-wrap{max-height:92dvh;overflow:auto;padding:clamp(20px,3vh,34px) clamp(20px,3vw,44px) clamp(22px,3vh,34px)}
 #index-dialog .ix-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 #index-dialog .ix-eyebrow{font-size:10px;letter-spacing:.26em;color:#a79c8e}
-#index-dialog h2{font-family:'Collection Entry Serif',Georgia,serif;font-weight:400;font-size:clamp(26px,3vw,42px);line-height:1;letter-spacing:-.02em;margin-top:9px}
+#index-dialog h2{font-family:'Collection Entry Serif',Georgia,serif;font-weight:400;font-size:clamp(26px,3vw,42px);line-height:1;letter-spacing:-.02em;margin-top:9px;margin-bottom:.415em}
 #index-dialog h2 em{font-style:italic;color:var(--gold)}
 #index-dialog .ix-stats{display:flex;gap:clamp(16px,3vw,40px)}
 #index-dialog .ix-stats div{text-align:right}
@@ -226,7 +226,7 @@ body[data-entry-home=true] #collection-entry .collection-choice.on .collection-c
 @media(max-width:760px){#index-dialog .ix-close:focus{outline:none;box-shadow:none;-webkit-tap-highlight-color:transparent}}
 
 /* Compact totals with aligned type and fountain-detail rows. */
-#index-dialog .ix-head{flex-wrap:wrap;flex-direction:column;align-items:flex-start;gap:18px}
+#index-dialog .ix-head{flex-wrap:wrap;flex-direction:column;align-items:flex-start;gap:9px}
 #index-dialog .ix-stats{
  --stat-gap:18px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
  flex:none;width:100%;max-width:404px;gap:14px var(--stat-gap);
@@ -238,8 +238,8 @@ body[data-entry-home=true] #collection-entry .collection-choice.on .collection-c
 #index-dialog .ix-stats span{white-space:nowrap}
 #index-dialog .ix-stat-total b,#index-dialog .ix-stat-total span{color:var(--gold)}
 @media(max-width:760px){
- #index-dialog .ix-head{align-items:flex-start;gap:14px}
- #index-dialog .ix-stats{--stat-gap:2px;max-width:264px;grid-template-columns:minmax(0,1.35fr) repeat(4,minmax(0,1fr));flex:none;gap:12px var(--stat-gap)}
+ #index-dialog .ix-head{align-items:flex-start;gap:7px}
+ #index-dialog .ix-stats{--stat-gap:2px;max-width:264px;margin-left:-14px;grid-template-columns:minmax(0,1.35fr) repeat(4,minmax(0,1fr));flex:none;gap:12px var(--stat-gap)}
  #index-dialog .ix-stats>div:nth-child(6){grid-area:2/1}
  #index-dialog .ix-stats>div:nth-child(7){grid-area:2/2}
  #index-dialog .ix-stats>div:nth-child(8){grid-area:2/3}
