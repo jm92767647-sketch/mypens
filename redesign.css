@@ -228,3 +228,17 @@ body[data-entry-home=true] #collection-entry .collection-choice.on .collection-c
 /* Wrap the added pen type counts without crowding the dialog header. */
 #index-dialog .ix-stats{flex-wrap:wrap;gap:14px 20px}
 @media(max-width:760px){#index-dialog .ix-stats>div{flex:0 0 calc((100% - 40px)/3);min-width:0}#index-dialog .ix-stats span{letter-spacing:.12em}}
+
+/* Equal stat columns on desktop, with four and three items on mobile. */
+#index-dialog .ix-head{flex-wrap:wrap}
+#index-dialog .ix-stats{
+ display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+ flex:1 0 min(100%,650px);width:100%;gap:14px 12px;
+}
+#index-dialog .ix-stats>div{min-width:0;text-align:center}
+#index-dialog .ix-stats span{white-space:nowrap}
+@media(max-width:760px){
+ #index-dialog .ix-stats{grid-template-columns:repeat(12,minmax(0,1fr));flex:none;gap:18px 0}
+ #index-dialog .ix-stats>div{grid-column:span 3;text-align:left}
+ #index-dialog .ix-stats>div:nth-child(n+5){grid-column:span 4}
+}
