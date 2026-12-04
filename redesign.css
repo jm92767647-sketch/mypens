@@ -249,3 +249,6 @@ body[data-entry-home=true] #collection-entry .collection-choice.on .collection-c
  #index-dialog .ix-stats span{font-size:9px;letter-spacing:.04em}
  #index-dialog .ix-stat-divider::after{top:2px;font-size:14px}
 }
+
+/* Keep desktop index statistics right-aligned below the heading. */
+@media(min-width:761px){#index-dialog .ix-stats{align-self:flex-end}}
