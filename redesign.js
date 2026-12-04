@@ -180,7 +180,7 @@
   const max=Math.max(...entries.map(([,n])=>n),1);
   return entries.map(([lab,n])=>`<div class="ix-bar"><span>${esc(lab)}</span><u style="--w:${Math.round(n/max*100)}%"></u><b>${String(n).padStart(2,'0')}</b></div>`).join('');
  };
- const fold=(title,count,entries)=>`<details><summary><span>${title} · ${String(count).padStart(2,'0')}</span><span class="ix-sum-right">COUNT<span class="ix-sign">+</span></span></summary><div class="ix-bars">${bars(entries)}</div></details>`;
+ const fold=(title,count,entries,scope='')=>`<details><summary><span>${title} · ${String(count).padStart(2,'0')}${scope?` (${scope})`:''}</span><span class="ix-sum-right">COUNT<span class="ix-sign">+</span></span></summary><div class="ix-bars">${bars(entries)}</div></details>`;
  const brandName=p=>((typeof brandOf==='function'?brandOf(p)[0]:'')||p.name.split(' ')[0]);
  const sortCount=list=>list.sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
 
@@ -195,19 +195,20 @@
    <div class="ix-head">
     <div><div class="ix-eyebrow">PEN COLLECTION × NUMBERS</div><h2 id="index-title">Index <em>&amp; Numbers</em></h2></div>
     <div class="ix-stats">
-     <div><b>${pens.length}</b><span>PENS</span></div>
+     <div class="ix-stat-divider"><b>${pens.length}</b><span>PENS</span></div>
      <div><b>${daily('Ballpoint Pen').length}</b><span>BALL</span></div>
      <div><b>${daily('Multi Pen').length}</b><span>MULTI</span></div>
      <div><b>${daily('Mechanical Pencil').length}</b><span>MP</span></div>
      <div><b>${fountain.length}</b><span>FOUNTAIN</span></div>
+     <div class="ix-stat-divider"><b>${fountain.length}</b><span>FOUNTAIN</span></div>
      <div><b>${fountainBrands.length}</b><span>BRANDS</span></div>
      <div><b>${String(fountainStyles.length).padStart(2,'0')}</b><span>STYLES</span></div>
     </div>
    </div>
    <div class="ix-folds">
     ${fold('종류별',typeEntries.length,typeEntries)}
-    ${fold('브랜드별',brandEntries.length,brandEntries)}
-    ${fold('스타일별',styleEntries.length,styleEntries)}
+    ${fold('브랜드별',brandEntries.length,brandEntries,'FOUNTAIN')}
+    ${fold('스타일별',styleEntries.length,styleEntries,'FOUNTAIN')}
    </div>
   </div>`;
   dialog.querySelector('.ix-close').onclick=()=>dialog.close();
