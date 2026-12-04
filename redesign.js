@@ -195,12 +195,12 @@
    <div class="ix-head">
     <div><div class="ix-eyebrow">PEN COLLECTION × NUMBERS</div><h2 id="index-title">Index <em>&amp; Numbers</em></h2></div>
     <div class="ix-stats">
-     <div class="ix-stat-divider"><b>${pens.length}</b><span>PENS</span></div>
+     <div class="ix-stat-total"><b>${pens.length}</b><span>PENS</span></div>
      <div><b>${daily('Ballpoint Pen').length}</b><span>BALL</span></div>
      <div><b>${daily('Multi Pen').length}</b><span>MULTI</span></div>
      <div><b>${daily('Mechanical Pencil').length}</b><span>MP</span></div>
      <div><b>${fountain.length}</b><span>FOUNTAIN</span></div>
-     <div class="ix-stat-divider"><b>${fountain.length}</b><span>FOUNTAIN</span></div>
+     <div class="ix-stat-total"><b>${fountain.length}</b><span>FOUNTAIN</span></div>
      <div><b>${fountainBrands.length}</b><span>BRANDS</span></div>
      <div><b>${String(fountainStyles.length).padStart(2,'0')}</b><span>STYLES</span></div>
     </div>

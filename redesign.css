@@ -236,18 +236,14 @@ body[data-entry-home=true] #collection-entry .collection-choice.on .collection-c
 #index-dialog .ix-stats>div:nth-child(7){grid-area:2/4}
 #index-dialog .ix-stats>div:nth-child(8){grid-area:2/5}
 #index-dialog .ix-stats span{white-space:nowrap}
-#index-dialog .ix-stat-divider::after{
- content:'–';position:absolute;left:calc(100% + var(--stat-gap)/2);top:3px;
- transform:translateX(-50%);font-size:20px;line-height:1;color:var(--ink);
-}
+#index-dialog .ix-stat-total b,#index-dialog .ix-stat-total span{color:var(--gold)}
 @media(max-width:760px){
  #index-dialog .ix-head{align-items:flex-start;gap:14px}
- #index-dialog .ix-stats{--stat-gap:6px;max-width:292px;flex:none;gap:12px var(--stat-gap)}
+ #index-dialog .ix-stats{--stat-gap:2px;max-width:264px;grid-template-columns:minmax(0,1.35fr) repeat(4,minmax(0,1fr));flex:none;gap:12px var(--stat-gap)}
  #index-dialog .ix-stats>div:nth-child(6){grid-area:2/1}
  #index-dialog .ix-stats>div:nth-child(7){grid-area:2/2}
  #index-dialog .ix-stats>div:nth-child(8){grid-area:2/3}
  #index-dialog .ix-stats span{font-size:9px;letter-spacing:.04em}
- #index-dialog .ix-stat-divider::after{top:2px;font-size:14px}
 }
 
 /* Keep desktop index statistics right-aligned below the heading. */
